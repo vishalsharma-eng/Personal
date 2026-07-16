@@ -24,9 +24,11 @@
   --ink:#3a2e2e;
   --ink-soft:#7a6a68;
 
-  --velvet:#0e0a10;
-  --velvet-2:#1b1420;
-  --velvet-3:#241a26;
+  --velvet:#fff3f0;
+  --velvet-2:#ffe1e8;
+  --velvet-3:#ffd4c9;
+  --peach:#ffb385;
+  --sunny:#ffcf6b;
 
   --serif:'Cormorant Garamond', serif;
   --script:'Dancing Script', cursive;
@@ -35,7 +37,7 @@
 *{box-sizing:border-box; margin:0; padding:0;}
 html{scroll-behavior:smooth;}
 body{
-  background:var(--velvet);
+  background:var(--cream);
   color:var(--ink);
   font-family:var(--serif);
   overflow-x:hidden;
@@ -101,27 +103,23 @@ button{font-family:inherit; cursor:pointer;}
 }
 #soundToggle{
   width:44px; height:44px; border-radius:50%;
-  border:1px solid rgba(232,205,145,0.35);
-  background:rgba(20,15,22,0.45);
+  border:1px solid rgba(125,46,61,0.25);
+  background:rgba(255,255,255,0.65);
   backdrop-filter:blur(8px);
   display:flex; align-items:center; justify-content:center;
-  color:var(--gold-light);
+  color:var(--rose-deep);
+  box-shadow:0 6px 18px rgba(179,71,90,0.12);
   transition:transform .2s ease, border-color .2s ease, background .3s ease;
 }
-#soundToggle:hover{transform:scale(1.08); border-color:var(--gold-light);}
+#soundToggle:hover{transform:scale(1.08); border-color:var(--rose);}
 #soundToggle svg{width:18px; height:18px;}
-#soundToggle.on{background:rgba(201,161,90,0.18);}
-.topbar.on-cream #soundToggle{
-  border-color:rgba(125,46,61,0.3);
-  background:rgba(255,255,255,0.55);
-  color:var(--rose-deep);
-}
+#soundToggle.on{background:rgba(255,207,107,0.35);}
 
 /* ============================================================
    SECTION WRAPPERS
    ============================================================ */
 section{position:relative; z-index:2; width:100%;}
-.scene-dark{background:radial-gradient(ellipse at 50% 20%, var(--velvet-3), var(--velvet) 70%);}
+.scene-romantic{background:radial-gradient(ellipse at 50% 15%, var(--velvet-3), var(--velvet-2) 55%, var(--velvet) 100%);}
 .scene-cream{background:var(--cream);}
 .scene-cream-deep{background:linear-gradient(180deg, var(--cream), var(--cream-deep));}
 
@@ -166,7 +164,7 @@ section{position:relative; z-index:2; width:100%;}
   width:170px; height:150px;
   transform-style:preserve-3d;
   animation:boxFloat 5s ease-in-out infinite;
-  filter:drop-shadow(0 30px 40px rgba(0,0,0,0.55));
+  filter:drop-shadow(0 26px 34px rgba(255,120,150,0.4));
 }
 @keyframes boxFloat{
   0%,100%{transform:translateY(0) rotateY(-6deg);}
@@ -179,22 +177,22 @@ section{position:relative; z-index:2; width:100%;}
   height:96px;
   border-radius:6px 6px 10px 10px;
   background:
-    linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0) 40%),
-    linear-gradient(160deg, #1c1418, #100b0e 70%);
+    linear-gradient(135deg, rgba(255,255,255,0.55), rgba(255,255,255,0) 40%),
+    linear-gradient(160deg, #ffc9d6, #ff9fb3 70%);
   box-shadow:
-    inset 0 0 0 1px rgba(232,205,145,0.25),
-    0 0 40px rgba(201,161,90,0.12);
+    inset 0 0 0 1px rgba(255,255,255,0.6),
+    0 18px 34px rgba(255,120,150,0.35);
 }
 .box-lid{
   position:absolute; left:-6px; right:-6px; top:36px;
   height:34px;
   border-radius:5px;
   background:
-    linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0) 50%),
-    linear-gradient(160deg, #221820, #140e12 70%);
+    linear-gradient(135deg, rgba(255,255,255,0.6), rgba(255,255,255,0) 50%),
+    linear-gradient(160deg, #ffd9c2, #ffb385 70%);
   box-shadow:
-    inset 0 0 0 1px rgba(232,205,145,0.3),
-    0 8px 18px rgba(0,0,0,0.5);
+    inset 0 0 0 1px rgba(255,255,255,0.65),
+    0 8px 18px rgba(255,150,100,0.35);
   transform-origin:50% 100%;
   transition:transform 1.1s cubic-bezier(.3,.9,.25,1);
   z-index:3;
@@ -246,7 +244,7 @@ section{position:relative; z-index:2; width:100%;}
   margin-top:26px;
   font-weight:600;
   font-size:clamp(24px, 5.5vw, 34px);
-  color:var(--cream);
+  color:var(--rose-deep);
   letter-spacing:0.01em;
 }
 .tap-hint{
@@ -256,7 +254,7 @@ section{position:relative; z-index:2; width:100%;}
   font-size:13px;
   letter-spacing:0.08em;
   text-transform:uppercase;
-  color:var(--gold-light);
+  color:var(--rose);
   opacity:0.85;
   animation:pulseHint 2.2s ease-in-out infinite;
 }
@@ -348,30 +346,52 @@ section{position:relative; z-index:2; width:100%;}
 .letter-paper .sign{font-family:var(--script); font-size:28px; color:var(--rose); text-align:right; margin-top:10px;}
 .letter-paper .signoff{font-style:italic; color:var(--ink-soft); font-size:15px; text-align:right;}
 
+.photo-gallery-head{
+  text-align:center; margin:64px 0 30px;
+}
+.photo-gallery-head .eyebrow{margin-bottom:8px;}
+.photo-gallery-head h3{
+  font-family:var(--script); color:var(--rose-deep);
+  font-size:clamp(24px, 4.5vw, 32px); font-weight:700;
+}
+.photo-gallery{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:26px;
+  margin-bottom:20px;
+}
 .photo-memory{
-  margin:44px auto; max-width:340px;
-  padding:14px 14px 34px;
-  background:rgba(255,255,255,0.55);
-  border:1px solid rgba(255,255,255,0.6);
+  width:220px;
+  padding:12px 12px 30px;
+  background:rgba(255,255,255,0.6);
+  border:1px solid rgba(255,255,255,0.7);
   backdrop-filter:blur(6px);
   border-radius:4px;
   box-shadow:0 26px 40px -18px rgba(122,90,50,0.35);
   transition:transform .35s ease, box-shadow .35s ease;
 }
-.photo-memory:nth-of-type(odd){transform:rotate(-2.5deg);}
-.photo-memory:nth-of-type(even){transform:rotate(2deg);}
-.photo-memory:hover{box-shadow:0 30px 50px -14px rgba(179,71,90,0.35); transform:rotate(0deg) translateY(-4px) scale(1.02);}
+.photo-memory:nth-child(1){transform:rotate(-3deg);}
+.photo-memory:nth-child(2){transform:rotate(1.5deg); margin-top:14px;}
+.photo-memory:nth-child(3){transform:rotate(-1.5deg);}
+.photo-memory:hover{box-shadow:0 30px 50px -14px rgba(179,71,90,0.35); transform:rotate(0deg) translateY(-4px) scale(1.03);}
 .photo-frame{
+  position:relative;
   width:100%; aspect-ratio:4/5; border-radius:2px;
   background:linear-gradient(150deg, var(--blush), var(--cream-deep));
-  display:flex; align-items:center; justify-content:center;
-  color:rgba(179,71,90,0.5); font-family:var(--sans); font-size:12px; letter-spacing:.05em;
-  text-align:center; padding:10px;
-  /* Replace this background with: background-image:url('your-photo.jpg'); background-size:cover; background-position:center; */
+  overflow:hidden;
+}
+.photo-frame img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+}
+.photo-frame .photo-fallback{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  color:rgba(179,71,90,0.5); font-family:var(--sans); font-size:11.5px; letter-spacing:.04em;
+  text-align:center; padding:14px; line-height:1.5;
 }
 .photo-caption{
   margin-top:12px; text-align:center; font-family:var(--script);
   font-size:17px; color:var(--rose-deep);
+}
+@media (max-width:480px){
+  .photo-memory{width:78vw; max-width:260px;}
 }
 
 /* ============================================================
@@ -414,14 +434,14 @@ section{position:relative; z-index:2; width:100%;}
   position:absolute; left:0; right:0;
   opacity:0;
   font-weight:600;
-  color:var(--cream);
+  color:var(--ink);
   font-size:clamp(24px, 5.4vw, 40px);
   line-height:1.3;
   transition:opacity 1.1s ease, transform 1.1s ease;
   transform:translateY(14px);
 }
-.q-line.title{font-size:clamp(26px, 6vw, 44px);}
-.q-line .script{font-family:var(--script); color:var(--gold-light); font-weight:700;}
+.q-line.title{font-size:clamp(26px, 6vw, 44px); color:var(--rose-deep);}
+.q-line .script{font-family:var(--script); color:var(--rose); font-weight:700;}
 .q-line.show{opacity:1; transform:translateY(0);}
 
 .ask-btn-row{
@@ -443,16 +463,16 @@ section{position:relative; z-index:2; width:100%;}
 .yes-btn:hover{transform:translateY(-2px) scale(1.04); box-shadow:0 20px 40px rgba(179,71,90,0.5);}
 .no-btn{
   padding:16px 30px; border-radius:44px;
-  border:1.5px solid rgba(250,245,239,0.35);
-  background:rgba(250,245,239,0.06);
-  color:var(--cream); font-family:var(--sans); font-weight:500; font-size:14px;
+  border:1.5px solid rgba(179,71,90,0.3);
+  background:rgba(255,255,255,0.6);
+  color:var(--rose-deep); font-family:var(--sans); font-weight:500; font-size:14px;
   letter-spacing:0.03em; text-transform:uppercase;
   transition:top .35s cubic-bezier(.2,.9,.3,1.3), left .35s cubic-bezier(.2,.9,.3,1.3), opacity .4s ease, transform .3s ease;
   z-index:3;
 }
 .taunt{
   position:absolute; bottom:-40px; left:0; right:0;
-  font-family:var(--serif); font-style:italic; color:var(--gold-light);
+  font-family:var(--serif); font-style:italic; color:var(--rose-deep);
   font-size:15px; min-height:20px;
 }
 
@@ -562,7 +582,7 @@ section{position:relative; z-index:2; width:100%;}
 </div>
 
 <!-- ================= OPENING ================= -->
-<section id="opening" class="scene-dark">
+<section id="opening" class="scene-romantic">
   <p class="eyebrow">A little surprise</p>
   <div class="box-stage">
     <button class="box-click-target" id="boxTrigger" aria-label="Tap to open your gift"></button>
@@ -581,7 +601,7 @@ section{position:relative; z-index:2; width:100%;}
 
 <!-- ================= WISHES ================= -->
 <section id="wishes" class="scene-cream on-cream">
-  <p class="eyebrow">Happy birthday</p>
+  <p class="eyebrow">Happy Anniversary My Love</p>
   <h2 class="wishes-head">A few things I wanted to say...</h2>
   <div class="wish-list" id="wishList"></div>
   <div class="swipe-indicator" id="swipeIndicator">
@@ -603,7 +623,7 @@ section{position:relative; z-index:2; width:100%;}
 </section>
 
 <!-- ================= FINAL QUESTION ================= -->
-<section id="final-question" class="scene-dark">
+<section id="final-question" class="scene-romantic">
   <div class="question-stage" id="questionStage">
     <div class="ask-btn-row" id="askBtnRow">
       <button class="yes-btn" id="yesBtn">♥ Yes ❤️</button>
@@ -616,7 +636,7 @@ section{position:relative; z-index:2; width:100%;}
 <!-- ================= CELEBRATION ================= -->
 <section id="celebration" class="scene-cream on-cream">
   <h2 class="celebrate-title">I knew it<span class="script">— see you soon.</span></h2>
-  <p class="celebrate-sub" id="celebrateSub">Get ready for an evening we'll remember — the kind that sneaks into stories we'll tell for years. I'll take care of everything.</p>
+  <p class="celebrate-sub" id="celebrateSub">Get ready for an evening we'll remember the kind that sneaks into stories we'll tell for years. I'll take care of everything.</p>
 
   <div class="invite-card reveal" id="inviteCard">
     <p class="invite-eyebrow">Save the date</p>
@@ -642,7 +662,7 @@ section{position:relative; z-index:2; width:100%;}
    ============================================================ */
 const CONFIG = {
   wishes: [
-    "Happy Birthday, Beautiful ❤️",
+    "Happy Anniversary, My Love ❤️",
     "I hope today reminds you how deeply loved you are.",
     "May every candle you blow out this year come true.",
     "Thank you for making my ordinary days feel extraordinary.",
@@ -653,21 +673,28 @@ const CONFIG = {
   ],
   letter: [
     "My dearest,",
-    "Another year has found you, and somehow you're even more you than before — which I didn't think was possible, but here we are.",
-    "I'm grateful for your kindness, the way you hold the world gently. And for the small, unglamorous moments — a glance, a text, the way you say my name — that keep rewriting my favourite parts of every day.",
+    "Another year has found you, and somehow you're even more you than before which I didn't think was possible, but here we are.",
+    "I'm grateful for your kindness, the way you hold the world gently. And for the small, unglamorous moments a glance, a text, the way you say my name that keep rewriting my favourite parts of every day.",
     "So here's my wish for you: may this year be full of soft mornings and loud, silly nights. May every dream you've whispered into a candle come find you. And may you always know, without a doubt, how deeply you are adored.",
-    "Happy birthday, beautiful."
+    "Happy Anniversary, beautiful."
   ],
-  letterSign: "— Yours, always",
+  letterSign: "Yours, always",
+
+  // Just make a folder named "images" next to this HTML file and drop
+  // your photos in with these exact names — photo-1.jpg, photo-2.jpg,
+  // photo-3.jpg. If a file is missing, a soft placeholder shows instead,
+  // so nothing breaks. Want different filenames? Just edit "src" below.
+  galleryHeading: "Three Years, Three Favourite Moments",
   photos: [
-    { caption: "That night we didn't want to end" },
-    { caption: "Your laugh, mid-sentence" }
+    { src: "images/photo-1.jpg", caption: "Year one — still figuring us out" },
+    { src: "images/photo-2.jpg", caption: "Year two — the trip we almost cancelled" },
+    { src: "images/photo-3.jpg", caption: "Year three — still my favourite person" }
   ],
   reservation: {
-    date: "Saturday, August 22nd",   // EDIT ME
-    time: "7:30 PM",                  // EDIT ME
+    date: "Friday, July 17th",   // EDIT ME
+    time: "7:15 PM",                  // EDIT ME
     dressCode: "Elegant Casual",      // EDIT ME
-    location: "A surprise — dress nice 🌙" // EDIT ME
+    location: "A surprise🙈 dress nice 🌙" // EDIT ME
   },
   questionLines: [
     { text: "One Last Little Question...", cls: "title", pause: 1400 },
@@ -682,18 +709,68 @@ const CONFIG = {
     "Nice try 😂",
     "I'll pretend I didn't see that.",
     "You know the correct answer ❤️",
+    "Pleeeaaase...",
+    "Requeeeest....",
     "Okay, I'm just going to hide now."
-  ]
+  ],
+
+  // Same idea as the photos: make a folder named "audio" next to this
+  // HTML file and drop your files in with these exact names. Nothing is
+  // required — if a file is missing, the built-in synthesised sound is
+  // used automatically instead, so the page never breaks.
+  audio: {
+    ambient: "audio/ambient.mp3",     // loops softly while the sound toggle is on
+    ambientAfterYes: "audio/ambient-yes.mp3", // optional — swaps in after she says yes (falls back to "ambient" if missing)
+    boxOpen: "audio/box-open.mp3",    // plays once when the gift box opens
+    yes: "audio/yes.mp3"              // plays once when YES is pressed
+  }
 };
 
 /* ============================================================
-   AUDIO — tiny synthesised chimes + ambient pad. No external
-   files needed, so this always works offline.
+   AUDIO — plays your own files from the "audio" folder if present;
+   otherwise falls back to tiny synthesised sounds automatically.
    ============================================================ */
 let actx = null;
 let ambientOn = false;
 let ambientNodes = null;
 function ensureAudio(){ if(!actx){ try{ actx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return actx; }
+
+// Wraps an <audio> file with a graceful fallback to a synthesised sound
+// if the file is missing, still loading, or fails for any reason.
+function makeAudioAsset(path, fallbackFn){
+  let failed = false;
+  let ready = false;
+  const el = new Audio();
+  el.preload = 'auto';
+  el.addEventListener('error', () => { failed = true; });
+  el.addEventListener('canplaythrough', () => { ready = true; }, {once:true});
+  el.src = path;
+  return {
+    play(loop=false){
+      if(failed){ fallbackFn(); return; }
+      el.loop = loop;
+      try{ el.currentTime = 0; }catch(e){}
+      const p = el.play();
+      if(p && p.catch) p.catch(()=>{ fallbackFn(); });
+    },
+    fadeOutAndStop(seconds=1){
+      if(failed) return;
+      const startVol = el.volume;
+      const steps = 20;
+      let i = 0;
+      const iv = setInterval(()=>{
+        i++;
+        el.volume = Math.max(0, startVol * (1 - i/steps));
+        if(i>=steps){ clearInterval(iv); el.pause(); el.currentTime = 0; el.volume = startVol; }
+      }, (seconds*1000)/steps);
+    },
+    swapSrc(newPath){
+      failed = false; ready = false;
+      el.src = newPath;
+    },
+    el
+  };
+}
 
 function chime(freqs, dur=0.9, type='sine', vol=0.05){
   const ctx = ensureAudio(); if(!ctx) return;
@@ -710,14 +787,31 @@ function chime(freqs, dur=0.9, type='sine', vol=0.05){
     osc.stop(now + dur + i*0.06 + 0.05);
   });
 }
-const sfx = {
+// synthesised fallbacks (used automatically if a real file is missing)
+const synth = {
   boxOpen: () => chime([440, 554, 659, 880], 1.1, 'sine', 0.06),
   letterReveal: () => chime([392, 494], 0.7, 'sine', 0.035),
   hover: () => chime([880], 0.15, 'sine', 0.02),
   yes: () => chime([523, 659, 784, 988], 1.3, 'triangle', 0.055)
 };
 
-function startAmbient(){
+// file-backed one-shot sound effects
+const boxOpenAsset = makeAudioAsset(CONFIG.audio.boxOpen, synth.boxOpen);
+const yesAsset = makeAudioAsset(CONFIG.audio.yes, synth.yes);
+const sfx = {
+  boxOpen: () => boxOpenAsset.play(),
+  letterReveal: synth.letterReveal,
+  hover: synth.hover,
+  yes: () => yesAsset.play()
+};
+
+// ambient background music — tries your file first, falls back to a
+// softly synthesised pad if "audio/ambient.mp3" isn't there
+let usingFileAmbient = true;
+const ambientAsset = makeAudioAsset(CONFIG.audio.ambient, () => { usingFileAmbient = false; startSynthAmbient(); });
+ambientAsset.el.volume = 0.35;
+
+function startSynthAmbient(){
   const ctx = ensureAudio(); if(!ctx) return;
   const master = ctx.createGain(); master.gain.value = 0.0001;
   master.connect(ctx.destination);
@@ -731,7 +825,7 @@ function startAmbient(){
   });
   ambientNodes = { master, oscs };
 }
-function stopAmbient(){
+function stopSynthAmbient(){
   if(!ambientNodes) return;
   const ctx = ensureAudio();
   ambientNodes.master.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 1);
@@ -739,10 +833,27 @@ function stopAmbient(){
   setTimeout(()=>{ nodes.oscs.forEach(o=>{ try{o.stop();}catch(e){} }); }, 1100);
   ambientNodes = null;
 }
+function startAmbient(){
+  usingFileAmbient = true;
+  ambientAsset.play(true);
+}
+function stopAmbient(){
+  if(usingFileAmbient) ambientAsset.fadeOutAndStop(1);
+  else stopSynthAmbient();
+}
 function retuneAmbient(){
-  if(!ambientNodes) return;
-  const newFreqs = [164.81, 196.0, 246.94];
-  ambientNodes.oscs.forEach((o,i)=> o.frequency.linearRampToValueAtTime(newFreqs[i], ensureAudio().currentTime + 1.2));
+  // after she says YES: swap to a celebratory track if you added one,
+  // otherwise gently re-pitch the synthesised pad
+  if(usingFileAmbient && ambientOn){
+    ambientAsset.fadeOutAndStop(0.6);
+    setTimeout(()=>{
+      ambientAsset.swapSrc(CONFIG.audio.ambientAfterYes);
+      ambientAsset.play(true);
+    }, 650);
+  } else if(ambientNodes){
+    const newFreqs = [164.81, 196.0, 246.94];
+    ambientNodes.oscs.forEach((o,i)=> o.frequency.linearRampToValueAtTime(newFreqs[i], ensureAudio().currentTime + 1.2));
+  }
 }
 
 const soundToggle = document.getElementById('soundToggle');
@@ -812,7 +923,7 @@ function burstAt(cx, cy, opts={}){
   const sparkCount = opts.sparks ?? 18;
   const confCount = opts.confetti ?? 22;
   const heartCount = opts.hearts ?? 8;
-  const colors = ['#c9a15a','#e8cd91','#b3475a','#f3d9d9','#faf5ef'];
+  const colors = ['#c9a15a','#e8cd91','#b3475a','#f3d9d9','#faf5ef','#ffb385','#ffcf6b'];
 
   for(let i=0;i<sparkCount;i++){
     const el = document.createElement('div'); el.className='spark';
@@ -930,23 +1041,40 @@ async function startWishes(){
    LETTER — build paragraphs + interspersed photos
    ============================================================ */
 const letterBody = document.getElementById('letterBody');
-CONFIG.letter.forEach((para, idx) => {
+CONFIG.letter.forEach((para) => {
   const p = document.createElement('p');
   p.className = 'reveal';
   p.textContent = para;
   letterBody.appendChild(p);
-  const photo = CONFIG.photos[idx];
-  if(photo){
-    const wrap = document.createElement('div');
-    wrap.className = 'photo-memory reveal';
-    wrap.innerHTML = `<div class="photo-frame">Photo coming soon —<br>swap this for your favourite memory</div><p class="photo-caption">${photo.caption}</p>`;
-    letterBody.appendChild(wrap);
-  }
 });
 const signP = document.createElement('p');
 signP.className = 'sign reveal';
 signP.textContent = CONFIG.letterSign;
 letterBody.appendChild(signP);
+
+// dedicated 3-photo anniversary gallery — drop files into an "images"
+// folder next to this HTML file (see CONFIG.photos for exact names)
+if(CONFIG.photos && CONFIG.photos.length){
+  const head = document.createElement('div');
+  head.className = 'photo-gallery-head reveal';
+  head.innerHTML = `<p class="eyebrow">Three years of us</p><h3>${CONFIG.galleryHeading}</h3>`;
+  letterBody.appendChild(head);
+
+  const gallery = document.createElement('div');
+  gallery.className = 'photo-gallery';
+  CONFIG.photos.forEach(photo => {
+    const wrap = document.createElement('div');
+    wrap.className = 'photo-memory reveal';
+    wrap.innerHTML = `
+      <div class="photo-frame">
+        <div class="photo-fallback">Add<br>${photo.src.split('/').pop()}<br>to the images folder</div>
+        <img src="${photo.src}" alt="${photo.caption}" loading="lazy" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'">
+      </div>
+      <p class="photo-caption">${photo.caption}</p>`;
+    gallery.appendChild(wrap);
+  });
+  letterBody.appendChild(gallery);
+}
 
 /* ============================================================
    RESERVATION CARD
@@ -1086,7 +1214,7 @@ function dodge(){
     yesBtn.style.padding = '19px 42px';
     yesBtn.style.fontSize = '15.5px';
   }
-  if(dodgeCount >= 6){
+  if(dodgeCount >= 8){
     noBtn.style.opacity = '0';
     noBtn.style.pointerEvents = 'none';
     yesBtn.style.padding = '22px 48px';
